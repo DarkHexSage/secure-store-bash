@@ -1,0 +1,19 @@
+version: '3.8'
+
+services:
+  web:
+    build: .
+    container_name: secure-ecommerce
+    ports:
+      - "5001:5001"
+    environment:
+      - FLASK_ENV=production
+      - SECRET_KEY=your-secret-key-change-in-production
+    volumes:
+      - .:/app
+    command: python app.py
+    restart: unless-stopped
+
+networks:
+  default:
+    name: secure-network
